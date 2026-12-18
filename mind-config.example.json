@@ -1,0 +1,47 @@
+{
+  "ownerKey": "private:YOUR_QQ",
+  "dryRun": true,
+  "firstWakeMinMinutes": 10,
+  "firstWakeMaxMinutes": 20,
+  "wakeMinMinutes": 60,
+  "wakeMaxMinutes": 80,
+  "activeMinMinutes": 30,
+  "activeMaxMinutes": 60,
+  "maxThoughtsPerWake": 2,
+  "maxTokensPerDay": 2000000,
+  "model": "deepseek-flash",
+  "reasoningEffort": "low",
+  "agentPreset": "minimal",
+  "retentionDays": 7,
+  "intentDryRun": true,
+  "intentMaxPerDay": 5,
+  "dshWaitMs": 120000,
+  "freeAssociationEnabled": true,
+  "reflectionEnabled": true,
+  "freeAssociationsBeforeReflection": 8,
+  "reflectionMinDays": 4,
+  "autoSendEnabled": false,
+  "autoSendMaxPerDay": 2,
+  "autoSendCooldownMinutes": 30,
+  "autoSendSilenceMinutes": 10,
+  "autoSendRetryMinutes": 10,
+  "adapter": {
+    "type": "qq-bridge-snowluma",
+    "bridgeConfig": "",
+    "bridgeUrl": "http://127.0.0.1:3100",
+    "sendUrl": "http://127.0.0.1:3100/api/autonomy/send",
+    "consoleTokenPath": ""
+  },
+  "dsh": {
+    "clientPath": "",
+    "bridgeConfig": "",
+    "baseUrl": "",
+    "authToken": "",
+    "authHeader": "authorization",
+    "authPrefix": "Bearer"
+  },
+  "chat": {
+    "incomingDirs": ["data/chat", "data/self-chat"]
+  },
+  "roomContextPath": ""
+}

@@ -1,0 +1,17 @@
+{
+  "name": "self-awareness",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "description": "Local pseudo self-awareness component with console and adapter interface",
+  "scripts": {
+    "start": "node mind.mjs",
+    "once": "node mind.mjs --once",
+    "status": "node mind.mjs --status",
+    "console": "node console/mind-console.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
