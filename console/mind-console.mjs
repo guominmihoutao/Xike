@@ -253,9 +253,21 @@ function serveStatic(res, pathname, base = PUBLIC) {
   res.end(fs.readFileSync(file));
 }
 
+function postAllowed(req) {
+  if (req.method !== 'POST') return true;
+  const origin = req.headers.origin;
+  if (origin) {
+    try { return new URL(origin).host === req.headers.host; } catch { return false; }
+  }
+  if (String(req.headers['sec-fetch-site'] || '') === 'cross-site') return false;
+  // 同机 CLI/脚本通常没有 Origin；浏览器表单/跨站请求会带 Origin。
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`);
   const pathname = decodeURIComponent(url.pathname);
+  if (!postAllowed(req)) return json(res, 403, { ok: false, error: 'cross-origin POST is not allowed' });
   try {
     if (req.method === 'GET' && pathname === '/') {
       const html = fs.readFileSync(path.join(PUBLIC, 'index.html'));
