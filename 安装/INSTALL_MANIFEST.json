@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "project": "self-awareness",
+  "version": "0.1.0",
+  "agentEntry": "安装/AGENTS.md",
+  "doctor": {
+    "command": "node 安装/doctor.mjs --json",
+    "readOnly": true,
+    "implemented": true
+  },
+  "requiredUserInputs": [
+    "ownerKey (private:YOUR_QQ)",
+    "dsh.clientPath",
+    "dsh.bridgeConfig or dsh.baseUrl",
+    "adapter.bridgeUrl or adapter.sendUrl",
+    "adapter.consoleTokenPath or ADAPTER_TOKEN",
+    "chat.incomingDirs"
+  ],
+  "commands": [
+    {
+      "id": "doctor",
+      "command": "node 安装/doctor.mjs --json",
+      "implemented": true,
+      "purpose": "Environment and integration diagnosis"
+    },
+    {
+      "id": "status",
+      "command": "node mind.mjs --status",
+      "implemented": true,
+      "purpose": "Print current mind state"
+    },
+    {
+      "id": "once",
+      "command": "node mind.mjs --once",
+      "implemented": true,
+      "purpose": "Run one wake (requires configured DSH)"
+    },
+    {
+      "id": "console",
+      "command": "node console/mind-console.mjs",
+      "implemented": true,
+      "purpose": "Start local console",
+      "defaultUrl": "http://127.0.0.1:3198/"
+    }
+  ],
+  "plannedCommands": [
+    {
+      "id": "setup",
+      "command": "node 安装/setup.mjs",
+      "implemented": false
+    },
+    {
+      "id": "verify",
+      "command": "node 安装/verify.mjs",
+      "implemented": false
+    }
+  ],
+  "safeDefaults": {
+    "autoSendEnabled": false,
+    "consoleHost": "127.0.0.1",
+    "writeMemory": false,
+    "writePersona": false,
+    "printTokens": false
+  },
+  "failurePolicy": "Stop and report; do not guess paths, tokens, or bridge internals.",
+  "compatibility": {
+    "node": ">=20 (tested locally with Node 24)",
+    "platform": "Windows tested; other platforms need manual validation",
+    "dsh": "requires a compatible dsh-client.js and NodeApiClient API",
+    "gateway": "reference adapter only: qq-bridge + SnowLuma with /api/autonomy/send",
+    "otherGateways": "not included; must implement adapter/interface"
+  },
+  "reportFields": [
+    "enabledFeatures",
+    "disabledFeatures",
+    "doctorResult",
+    "mindStatus",
+    "consoleResult",
+    "configPaths",
+    "rollback"
+  ]
+}
