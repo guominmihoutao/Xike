@@ -222,7 +222,18 @@ v0.1 提供：
 
 ```text
 AGENT_INSTALL.md
+安装/AGENTS.md
+安装/INSTALL_MANIFEST.json
+安装/doctor.mjs
 ```
+
+推荐 AI 的第一步：
+
+```bash
+node 安装/doctor.mjs --json
+```
+
+它会只读检查 Node、配置、DSH、桥接、令牌和聊天目录，并给出缺什么、怎么补。
 
 把仓库链接和其中的提示词交给支持本地文件/终端操作的 AI 即可。详细内容见 `AGENT_INSTALL.md`。
 
