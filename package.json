@@ -9,6 +9,7 @@
     "start": "node mind.mjs",
     "once": "node mind.mjs --once",
     "status": "node mind.mjs --status",
+    "doctor": "node 安装/doctor.mjs --json",
     "console": "node console/mind-console.mjs"
   },
   "engines": {
