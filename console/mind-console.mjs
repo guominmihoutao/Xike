@@ -16,17 +16,30 @@ const CONSOLE = path.join(ROOT, 'console');
 const PUBLIC = path.join(CONSOLE, 'public');
 const ASSETS = path.join(CONSOLE, 'assets');
 const CONSOLE_CONFIG = path.join(ROOT, 'console-config.json');
+const CONSOLE_CFG = (() => {
+  try { return JSON.parse(fs.readFileSync(CONSOLE_CONFIG, 'utf8')); } catch { return {}; }
+})();
+const MIND_CONFIG = path.join(ROOT, 'mind-config.json');
+const MIND_CFG = (() => {
+  try { return JSON.parse(fs.readFileSync(MIND_CONFIG, 'utf8')); } catch { return {}; }
+})();
 const AUTONOMY = path.join(ROOT, 'autonomy.json');
 const STATE = path.join(ROOT, 'state.json');
 const BUDGET = path.join(ROOT, 'budget.json');
 const MIND_LOG = path.join(ROOT, 'mind-log');
-const SELF_MODEL = path.join(ROOT, 'self-model.json');
+const SELF_MODEL = (() => {
+  const raw = process.env.SELF_MODEL_PATH || MIND_CFG.selfModelPath || 'self-model.json';
+  return path.isAbsolute(String(raw)) ? String(raw) : path.resolve(ROOT, String(raw));
+})();
 const SELF_PROPOSAL = path.join(ROOT, 'self-model.proposal.json');
 const SELF_HISTORY = path.join(ROOT, 'self-model.history.jsonl');
 const INTENTS = path.join(ROOT, 'intents.jsonl');
 
 const HOST = process.env.CONSOLE_HOST || '127.0.0.1';
-const PORT = Number(process.env.CONSOLE_PORT || 3198);
+const PORT = (() => {
+  const n = Number(process.env.CONSOLE_PORT || CONSOLE_CFG.port || 3198);
+  return Number.isInteger(n) && n > 0 && n < 65536 ? n : 3198;
+})();
 const MAX_DAYS = 7;
 
 function readJson(file, fallback) {
@@ -160,7 +173,7 @@ function applyProposal(proposal) {
   }
   const model = readJson(SELF_MODEL, null) || {
     version: 0,
-    identity: '我是希可，一个 AI 伙伴，不是人类。',
+    identity: '我是一个 AI 伙伴，不是人类。',
     selfView: '',
     values: [],
     updatedAt: null
