@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/self-awareness/mind-config.schema.json",
+  "title": "Self-Awareness mind-config",
+  "type": "object",
+  "required": ["ownerKey", "adapter", "dsh", "chat"],
+  "properties": {
+    "ownerKey": {
+      "type": "string",
+      "pattern": "^private:[0-9]+$",
+      "description": "主人私聊 key，例如 private:12345"
+    },
+    "selfModelPath": {
+      "type": "string",
+      "default": "self-model.json",
+      "description": "用户自己的自我认知 JSON 文件路径；可相对项目目录，也可绝对路径"
+    },
+    "autoSendEnabled": { "type": "boolean", "default": false },
+    "autoSendMaxPerDay": { "type": "integer", "minimum": 1, "default": 2 },
+    "autoSendCooldownMinutes": { "type": "number", "minimum": 0, "default": 30 },
+    "autoSendSilenceMinutes": { "type": "number", "minimum": 0, "default": 10 },
+    "autoSendRetryMinutes": { "type": "number", "minimum": 1, "default": 10 },
+    "adapter": {
+      "type": "object",
+      "required": ["bridgeUrl", "consoleTokenPath"],
+      "properties": {
+        "type": { "type": "string", "default": "qq-bridge-snowluma" },
+        "bridgeConfig": { "type": "string" },
+        "bridgeUrl": { "type": "string" },
+        "sendUrl": { "type": "string" },
+        "consoleTokenPath": { "type": "string" }
+      }
+    },
+    "dsh": {
+      "type": "object",
+      "properties": {
+        "clientPath": { "type": "string" },
+        "bridgeConfig": { "type": "string" },
+        "baseUrl": { "type": "string" },
+        "authToken": { "type": "string" }
+      }
+    },
+    "chat": {
+      "type": "object",
+      "required": ["incomingDirs"],
+      "properties": {
+        "incomingDirs": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "model": { "type": "string", "default": "deepseek-flash" },
+    "intentDryRun": { "type": "boolean", "default": true },
+    "intentMaxPerDay": { "type": "integer", "minimum": 1, "default": 5 }
+  }
+}
