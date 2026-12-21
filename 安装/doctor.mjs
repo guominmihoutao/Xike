@@ -158,9 +158,10 @@ async function run() {
   }
 
   // optional files
-  const selfModel = path.join(ROOT, 'self-model.json');
-  if (exists(selfModel)) add('OK', 'selfModel', 'self-model.json', selfModel);
-  else add('WARN', 'selfModel', 'self-model.json', '不存在', '核心会使用空自我认知；可按 README 创建，但不影响先跑 doctor');
+  const selfModelRaw = cfg.selfModelPath || process.env.SELF_MODEL_PATH || 'self-model.json';
+  const selfModel = resolvePath(selfModelRaw);
+  if (exists(selfModel)) add('OK', 'selfModel', '自我认知文件', selfModel);
+  else add('WARN', 'selfModel', '自我认知文件', `${selfModel} 不存在`, '复制 self-model.example.json 为 self-model.json，或检查 selfModelPath');
 
   const consoleConfig = path.join(ROOT, 'console-config.json');
   if (exists(consoleConfig)) add('OK', 'consoleConfig', 'console-config.json', consoleConfig);
