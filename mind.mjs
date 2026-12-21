@@ -43,6 +43,7 @@ const CFG = loadJson(CONFIG, {
   autoSendSilenceMinutes: 10,
   autoSendRetryMinutes: 10,
   ownerKey: '',
+  selfModelPath: 'self-model.json',
   adapter: {
     type: 'qq-bridge-snowluma',
     bridgeConfig: '',
@@ -66,7 +67,10 @@ const STATE = path.join(ROOT, 'state.json');
 const BUDGET = path.join(ROOT, 'budget.json');
 const LOG = path.join(ROOT, 'mind.log');
 const MIND_LOG = path.join(ROOT, 'mind-log');
-const SELF_MODEL = path.join(ROOT, 'self-model.json');
+const SELF_MODEL = (() => {
+  const raw = process.env.SELF_MODEL_PATH || CFG.selfModelPath || 'self-model.json';
+  return path.isAbsolute(String(raw)) ? String(raw) : path.resolve(ROOT, String(raw));
+})();
 const PROPOSAL = path.join(ROOT, 'self-model.proposal.json');
 const INTENTS = path.join(ROOT, 'intents.jsonl');
 const HISTORY = path.join(ROOT, 'self-model.history.jsonl');
@@ -175,7 +179,7 @@ function recentChat(now = Date.now()) {
           if (!t || t < cutoff) continue;
           const text = String(r.text || '').trim();
           if (!text) continue;
-          rows.push({ t, who: r.owner === true ? '主人' : (r.self === true ? '希可' : '某个人'), text });
+          rows.push({ t, who: r.owner === true ? '主人' : (r.self === true ? '我' : '某个人'), text });
         } catch {}
       }
     }
