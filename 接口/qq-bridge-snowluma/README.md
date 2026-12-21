@@ -77,6 +77,21 @@ intentId 未重复
 
 不要两个系统同时对同一个主人会话主动发消息。
 
+## 参考实现
+
+本目录提供：
+
+```text
+autonomy-route.mjs       可注入依赖的发送端点处理器
+autonomy-route.test.mjs  用 mock 验证拒绝条件和状态
+```
+
+运行测试：
+
+```bash
+node 接口/qq-bridge-snowluma/autonomy-route.test.mjs
+```
+
 ## 参考客户端
 
 本目录提供：
