@@ -1,5 +1,6 @@
 {
   "ownerKey": "private:YOUR_QQ",
+  "selfModelPath": "self-model.json",
   "dryRun": true,
   "firstWakeMinMinutes": 10,
   "firstWakeMaxMinutes": 20,
