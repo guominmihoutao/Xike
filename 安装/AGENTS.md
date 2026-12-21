@@ -10,25 +10,34 @@
 ## 1. 固定顺序
 
 ```text
-1. 阅读 README.md、INSTALL.md、安装/INSTALL_MANIFEST.json
+1. 阅读 README.md、INSTALL.md、安装/INSTALL_MANIFEST.json、COMPATIBILITY.md
 2. 运行 node 安装/doctor.mjs --json
 3. 根据 doctor 的结果，只修可确认的缺项
 4. 需要用户提供的信息，先问用户
-5. 生成/修改 mind-config.json 前先备份
-6. 检查 mind.mjs --status
-7. 启动控制台并确认页面可打开
-8. 默认 autoSendEnabled=false
-9. 只有用户明确同意，才允许开启自动发送
+5. 生成/修改 mind-config.json 前先备份，并先用 setup --dry-run 预览
+6. 运行 node 安装/setup.mjs
+7. 运行 node 安装/verify.mjs --no-console（先验证核心）
+8. 运行 node 安装/verify.mjs（验证控制台）
+9. 默认 autoSendEnabled=false
+10. 只有用户明确同意，才允许开启自动发送
 ```
 
-如果仓库中存在以下脚本，再按顺序执行；如果不存在，**不要假装执行过**：
+如果仓库中存在以下脚本，按顺序执行：
 
 ```text
 安装/setup.mjs
 安装/verify.mjs
 ```
 
-v0.1 当前只实现了 `安装/doctor.mjs`；setup/verify 可能由后续版本补充。
+这两个脚本的 `scripts/` 路径只是兼容入口：
+
+```text
+scripts/doctor.mjs
+scripts/setup.mjs
+scripts/verify.mjs
+```
+
+v0.1 当前已实现 doctor、setup、verify；如果某个脚本不存在，**不要假装执行过**。
 
 ---
 
@@ -43,6 +52,17 @@ v0.1 当前只实现了 `安装/doctor.mjs`；setup/verify 可能由后续版本
 4. 聊天数据目录（day-*.jsonl 和 self-chat）
 5. 是否已有 / 允许配置 qq-bridge 的 /api/autonomy/send
 6. 是否允许自动发送（默认不允许）
+7. 是否要导入自己的自我认知/人格文件（可选）
+```
+
+如果用户要导入人格文件：
+
+```text
+先备份原文件
+不覆盖已有 self-model，除非用户明确同意
+必须是 JSON，字段见 self-model.example.json
+通过 selfModelPath 或 SELF_MODEL_PATH 指定
+标记卡不能直接读取时，先转换，不要猜字段
 ```
 
 不要问已经能从仓库或 doctor 输出确定的事实。
@@ -86,7 +106,10 @@ Node < 20
 找不到 dsh-client.js
 DSH 不可达
 桥接 /api/health 不可达
-桥接没有 /api/autonomy/send
+桥接没有 /api/autonomy/send：
+  如果用户明确同意接入，可以按 接口/qq-bridge-snowluma/autonomy-route.mjs 接线；
+  接线前必须备份、检查桥接版本，并运行 verify；
+  如果用户没有同意，或版本/函数不明确，停止并报告
 ownerKey 与聊天数据 key 不匹配
 用户没有明确同意修改桥接
 用户没有明确同意开启自动发送
