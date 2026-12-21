@@ -3,6 +3,7 @@
   "project": "self-awareness",
   "version": "0.1.0",
   "agentEntry": "安装/AGENTS.md",
+  "compatibilityDoc": "COMPATIBILITY.md",
   "doctor": {
     "command": "node 安装/doctor.mjs --json",
     "readOnly": true,
@@ -16,12 +17,33 @@
     "adapter.consoleTokenPath or ADAPTER_TOKEN",
     "chat.incomingDirs"
   ],
+  "optionalUserInputs": [
+    "selfModelPath or SELF_MODEL_PATH (JSON self-model/persona file)"
+  ],
   "commands": [
     {
       "id": "doctor",
       "command": "node 安装/doctor.mjs --json",
       "implemented": true,
       "purpose": "Environment and integration diagnosis"
+    },
+    {
+      "id": "setup-dry-run",
+      "command": "node 安装/setup.mjs --dry-run",
+      "implemented": true,
+      "purpose": "Preview configuration without writing files"
+    },
+    {
+      "id": "setup",
+      "command": "node 安装/setup.mjs",
+      "implemented": true,
+      "purpose": "Write configuration with backup"
+    },
+    {
+      "id": "verify",
+      "command": "node 安装/verify.mjs",
+      "implemented": true,
+      "purpose": "Check doctor, mind status, and console without sending messages"
     },
     {
       "id": "status",
@@ -43,18 +65,7 @@
       "defaultUrl": "http://127.0.0.1:3198/"
     }
   ],
-  "plannedCommands": [
-    {
-      "id": "setup",
-      "command": "node 安装/setup.mjs",
-      "implemented": false
-    },
-    {
-      "id": "verify",
-      "command": "node 安装/verify.mjs",
-      "implemented": false
-    }
-  ],
+  "plannedCommands": [],
   "safeDefaults": {
     "autoSendEnabled": false,
     "consoleHost": "127.0.0.1",
@@ -62,7 +73,7 @@
     "writePersona": false,
     "printTokens": false
   },
-  "failurePolicy": "Stop and report; do not guess paths, tokens, or bridge internals.",
+  "failurePolicy": "Stop and report, except bridge endpoint wiring when the user explicitly approves; then backup, check compatibility, and verify.",
   "compatibility": {
     "node": ">=20 (tested locally with Node 24)",
     "platform": "Windows tested; other platforms need manual validation",
