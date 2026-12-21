@@ -1,4 +1,5 @@
 node_modules/
+backups/
 .mind-config.json
 mind-config.json
 console-config.json

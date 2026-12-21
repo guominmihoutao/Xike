@@ -4,7 +4,7 @@
 
 > **来源与风险提示**
 >
-> 本项目由 **DeepSeek-V4.1-Flash** 主编写。
+> 本项目由 **DeepSeek-V4.1-Flash** 编写。
 > 使用前请自行或交给 AI 审查/判断，尤其是桥接适配、权限、自动发送和本机数据安全部分。
 > 该说明是来源与风险提示，不构成任何担保。
 
@@ -115,10 +115,13 @@ autoSendEnabled: false
 ```json
 {
   "title": "自我意识控制台",
+  "port": 3198,
   "background": "",
   "icon": ""
 }
 ```
+
+端口优先级：`CONSOLE_PORT` → `console-config.json` 的 `port` → 3198。
 
 把图片放进：
 
@@ -149,10 +152,15 @@ console/assets/icon.png
 ```text
 mind.mjs                 自我意识核心
 mind-config.example.json 配置示例
+安装/                    安装契约、doctor、setup、verify
+scripts/                 安装脚本兼容入口
 console/                 控制台
 console/assets/          用户自备图片（默认空）
 接口/                    接口与适配器说明
 data.example/            数据格式示例
+启动自主意识.bat          Windows 启动脚本
+停止自主意识.bat          Windows 停止脚本
+启动控制台.bat            Windows 控制台脚本
 ```
 
 ## 7. 适配器
@@ -173,7 +181,71 @@ v0.1 提供：
 - `通用适配器接口.md` 是接口设计契约，**不是已经实现的插件加载机制**。
 - 其他网关要么输出兼容的 JSONL 并提供 `sendUrl`，要么修改核心接入适配器。
 - 自动发送的每日上限、冷却、静默检查由适配器/桥接端点负责；v0.1 核心不兜底这些限流。
-- 参考路由文档里的限流只给了语义和片段，不是完整实现；接入其他网桥时必须补齐。
+- `接口/qq-bridge-snowluma/autonomy-route.mjs` 提供了带令牌/限流/冷却/去重的可运行处理器，但仍需按你的桥接版本注入 `checkToken`、`getState`、`isBusy`、`gatewayOnline`、`send`。
+- 路由文档里的片段只是接入示意；实际桥接接线必须按你的版本完成。
+
+## 7.1 自我认知与人格导入
+
+核心不绑定任何固定角色名。默认没有自我认知文件时，使用通用身份：
+
+```text
+我是一个 AI 伙伴，不是人类。
+```
+
+用户可以用自己的 `self-model.json`：
+
+```text
+self-model.json
+```
+
+也可以把文件放在其他位置，然后在 `mind-config.json` 指定：
+
+```json
+{
+  "selfModelPath": "path/to/your-self-model.json"
+}
+```
+
+或设置环境变量：
+
+```text
+SELF_MODEL_PATH
+```
+
+优先级从高到低：
+
+```text
+SELF_MODEL_PATH
+→ mind-config.json 的 selfModelPath
+→ self-model.json
+```
+
+自我认知文件是 JSON，字段示例见 `self-model.example.json`：
+
+```json
+{
+  "version": 0,
+  "identity": "我是一个 AI 伙伴，不是人类。",
+  "selfView": "",
+  "values": [],
+  "habits": [],
+  "preferences": [],
+  "updatedAt": null
+}
+```
+
+“人格卡”如果是 Markdown/文本，需要先转换成这个 JSON 结构；v0.1 不解析任意文本格式。
+
+建议：
+
+```text
+1. 先备份自己的 self-model 文件
+2. 不要提交到公开仓库
+3. 先只读确认 identity/selfView 等字段
+4. 修改后运行 node 安装/doctor.mjs --json
+```
+
+现有用户的 `self-model.json` 不受影响。
 
 ## 8. 数据与隐私
 
@@ -203,10 +275,10 @@ v0.1 提供：
 - v0.1 只提供 `qq-bridge-snowluma` 参考适配器；通用接口尚未做成插件加载器
 - 仍依赖 DSH 会话/模型运行时；provider 目前固定为 `deepseek-official`
 - 自动发送的每日上限、冷却、静默由桥接端点负责，核心不兜底
-- 桥接路由文档是参考实现，不是完整可直接运行的桥接代码
+- 参考适配器模块 `autonomy-route.mjs` 已带 mock 测试，但桥接接线仍需按版本完成
 - `dryRun`、`adapter.type` 目前是预留配置，不参与核心逻辑；`activeUntil` 目前只写状态
 - `intentDryRun: false` 会停止记录 intent，并不只是“停止发送”；发送开关是 `autoSendEnabled`
-- 没有自动化测试/CI
+- 只有路由层 mock 测试，没有完整自动化测试/CI
 - `self-model`、人格卡、记忆、日记由使用者自行准备
 - 不包含自动安装 DSH、QQ 网关或 SnowLuma 的能力
 - 需要用户配置本机路径、端口和令牌
@@ -235,7 +307,17 @@ node 安装/doctor.mjs --json
 
 它会只读检查 Node、配置、DSH、桥接、令牌和聊天目录，并给出缺什么、怎么补。
 
-把仓库链接和其中的提示词交给支持本地文件/终端操作的 AI 即可。详细内容见 `AGENT_INSTALL.md`。
+然后：
+
+```bash
+node 安装/setup.mjs --dry-run
+node 安装/setup.mjs
+node 安装/verify.mjs
+```
+
+`scripts/doctor.mjs`、`scripts/setup.mjs`、`scripts/verify.mjs` 是兼容入口。
+
+把仓库链接和 `AGENT_INSTALL.md` 交给支持本地文件/终端操作的 AI 即可。详细内容见 `AGENT_INSTALL.md`。
 
 参考客户端：
 
@@ -244,4 +326,3 @@ node 安装/doctor.mjs --json
 ```
 
 用法见 `接口/qq-bridge-snowluma/README.md`。
-来源提示：本项目在作者指导下由 DeepSeek-V4.1-Flash 主编写，使用前请自行或交给 AI 判断

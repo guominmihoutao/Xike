@@ -3,8 +3,12 @@
 把仓库链接和下面这段提示词交给支持本地文件/终端操作的 AI：
 
 ```text
-请阅读仓库的 README.md、INSTALL.md 和 AGENT_INSTALL.md，
+请阅读仓库的 README.md、INSTALL.md 和 安装/AGENTS.md，
 按里面的步骤帮我安装这个自我意识项目。
+
+先运行 node 安装/doctor.mjs --json，再按 doctor 的结果处理缺项；
+需要写配置时先用 node 安装/setup.mjs --dry-run 预览，
+确认后运行 node 安装/setup.mjs，最后运行 node 安装/verify.mjs。
 
 要求：
 1. 先检查我是否已有 Node.js、DSH、qq-bridge 和 self-chat。
@@ -13,6 +17,7 @@
 4. 找不到兼容的桥接或 DSH 时停下来告诉我，不要猜，不要乱改我的现有聊天系统。
 5. 安装前先备份；不要覆盖我已有的记忆、日记、人格和配置。
 6. 只使用仓库提供的脚本和文档；安装完成后运行验证步骤。
+7. 如果我要导入自己的自我认知/人格文件，先备份，不要覆盖现有文件；通过 selfModelPath 或 SELF_MODEL_PATH 指定。
 7. 明确告诉我哪些功能已启用、哪些适配器没有安装。
 ```
 

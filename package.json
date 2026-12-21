@@ -10,6 +10,9 @@
     "once": "node mind.mjs --once",
     "status": "node mind.mjs --status",
     "doctor": "node 安装/doctor.mjs --json",
+    "setup": "node 安装/setup.mjs",
+    "verify": "node 安装/verify.mjs",
+    "test:route": "node 接口/qq-bridge-snowluma/autonomy-route.test.mjs",
     "console": "node console/mind-console.mjs"
   },
   "engines": {
