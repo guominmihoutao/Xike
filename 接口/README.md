@@ -122,7 +122,6 @@ POST /api/autonomy/send
 
 当前 `mind.mjs` 是直接读 JSONL 并 POST `sendUrl`；通用接口是契约，不是已完成的插件加载器。其他网关要么实现兼容的 JSONL + `/api/autonomy/send`，要么修改核心代码。
 
-
 ## 5. 可运行参考客户端
 
 `接口/qq-bridge-snowluma/client.mjs` 是可运行的客户端示例：
