@@ -1,5 +1,16 @@
 # 数据目录示例
 
+本目录放有可解析的示例数据：
+
+```text
+data.example/chat/day-2026-01-01.jsonl
+data.example/self-chat/day-2026-01-01.jsonl
+```
+
+示例里的 key 是 `private:12345`，只是占位符。复制到真实目录前请改成自己的 ownerKey。
+
+这些文件是 JSONL：**每一行必须是一个完整的 JSON 对象，不能把单个对象格式化拆成多行**。
+
 运行时数据不会随仓库提交。`mind.mjs` 默认把数据写在项目根目录，例如：
 
 ```text
